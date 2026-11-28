@@ -1711,6 +1711,8 @@ footer.site {
   padding-inline: 16px;
 }
 .catalog-genre {
+  display: flex;
+  flex-direction: column;
   flex: 0 1 180px;
   min-width: 0;
   gap: 6px;

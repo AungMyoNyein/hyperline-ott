@@ -87,9 +87,10 @@ for (const width of [360, 390, 768, 1366, 1920]) {
     await expect(
       page.getByRole("link", { name: /Watch/ }).first(),
     ).toHaveAttribute("href", "/watch?id=901");
-    await expect(
-      page.getByRole("link", { name: /Details/ }).last(),
-    ).toHaveAttribute("href", /\/movies\/portrait-review/);
+    await expect(page.locator(".movie-card a.card-main").first()).toHaveAttribute(
+      "href",
+      /\/movies\/portrait-review/,
+    );
     await page.goto(`${web}/login`);
     await page
       .getByLabel("Email", { exact: true })

@@ -4,7 +4,7 @@ import { MouseEvent } from "react";
 import { useStudio } from "./studio-provider";
 
 export default function OverviewPage() {
-  const { loading, dashboard, token, prepareLeave, startCreate } = useStudio();
+  const { loading, dashboard, token, prepareLeave } = useStudio();
 
   function onNav(e: MouseEvent<HTMLAnchorElement>) {
     if (!prepareLeave()) e.preventDefault();
@@ -64,9 +64,6 @@ export default function OverviewPage() {
             >
               Homepage layout ↗
             </Link>
-            <button type="button" className="secondary" onClick={startCreate}>
-              + Create movie
-            </button>
           </div>
         </section>
         {dashboard && dashboard.genres === 0 ? (

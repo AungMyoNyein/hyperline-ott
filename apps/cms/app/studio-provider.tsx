@@ -313,18 +313,17 @@ export default function StudioProvider({
     setDraft(next);
     setClean(JSON.stringify(next));
     setError("");
-    setMessage("");
   }
 
   function edit(m: Movie) {
     if (!discard()) return;
+    setMessage("");
     applyMovie(m);
     router.push(`/movies/${m.id}`);
   }
 
   const loadMovie = useCallback(
     async (id: number) => {
-      if (editing === id) return;
       setBusy(true);
       setError("");
       try {
@@ -341,9 +340,9 @@ export default function StudioProvider({
         setBusy(false);
       }
     },
-    // movies/editing/token intentionally drive reload decisions
+    // token/movies drive reload; edit page effect keys on route id only
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [editing, movies, token],
+    [movies, token],
   );
 
   async function save(e: FormEvent) {

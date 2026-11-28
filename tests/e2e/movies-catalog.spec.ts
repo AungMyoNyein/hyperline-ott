@@ -134,10 +134,7 @@ test("genre, featured, query and page survive details return, browser back and r
   await fixtures(page);
   await page.goto(`${web}/movies?q=story&genre=drama&page=1`);
   await expect(page.getByRole("status")).toContainText("12 movies");
-  await page
-    .getByRole("link", { name: /Details/ })
-    .first()
-    .click();
+  await page.locator(".movie-card a.card-main").first().click();
   await page.getByRole("link", { name: "Back to movies" }).click();
   await expect(page.getByRole("searchbox")).toHaveValue("story");
   await expect(page.getByLabel("Genre", { exact: true })).toHaveValue("drama");
@@ -150,20 +147,14 @@ test("genre, featured, query and page survive details return, browser back and r
   await page.getByRole("button", { name: "Next", exact: true }).click();
   await expect(page.locator(".pagination")).toContainText("Page 2 of 2");
   const catalogUrl = page.url();
-  await page
-    .getByRole("link", { name: /Details/ })
-    .first()
-    .click();
+  await page.locator(".movie-card a.card-main").first().click();
   await expect(
     page.getByRole("link", { name: "Back to movies" }),
   ).toBeVisible();
   await page.goBack();
   await expect(page).toHaveURL(catalogUrl);
   await expect(page.locator(".pagination")).toContainText("Page 2 of 2");
-  await page
-    .getByRole("link", { name: /Details/ })
-    .first()
-    .click();
+  await page.locator(".movie-card a.card-main").first().click();
   await page.getByRole("link", { name: "Back to movies" }).click();
   await expect(page).toHaveURL(catalogUrl);
   await page.reload();
@@ -254,7 +245,7 @@ test("detail navigation carries only public filters and handles repeated return 
     `${web}/movies?genre=drama&token=private-value&next=https://example.invalid`,
   );
   await expect(page.locator(".card")).toHaveCount(12);
-  const details = page.getByRole("link", { name: /Details/ }).first();
+  const details = page.locator(".movie-card a.card-main").first();
   const href = await details.getAttribute("href");
   expect(href).not.toContain("private-value");
   expect(href).not.toContain("example.invalid");

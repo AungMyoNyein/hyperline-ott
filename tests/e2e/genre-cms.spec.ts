@@ -156,7 +156,18 @@ for (const width of [360, 390, 768, 1366, 1920]) {
     ).toContainText("Disabled");
     await nav("Movies");
     await expect(
-      page.getByRole("heading", { name: "Create movie", exact: true }),
+      page
+        .locator(".workspace-heading")
+        .getByRole("heading", { name: "Movie collection", exact: true }),
+    ).toBeVisible();
+    await page
+      .locator(".workspace-heading")
+      .getByRole("button", { name: "+ Create movie", exact: true })
+      .click();
+    await expect(
+      page
+        .locator(".workspace-heading")
+        .getByRole("heading", { name: "Create movie", exact: true }),
     ).toBeVisible();
     await capture("cms-movie-editor");
     for (const [path, name] of [

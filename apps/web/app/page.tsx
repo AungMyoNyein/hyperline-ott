@@ -154,7 +154,7 @@ export default function HomePage() {
                       : "/movies"
                   }
                 >
-                  {spotlight ? "Details" : "Browse movies"}
+                  {spotlight ? "Details" : "Explore movies"}
                 </Link>
               </div>
             </div>
@@ -232,7 +232,11 @@ export default function HomePage() {
                   (s) => s.category !== "vertical",
                 );
                 return series.length ? (
-                  <SeriesRow key={section} title="Series" series={series} />
+                  <SeriesRow
+                    key={section}
+                    title="Discover series"
+                    series={series}
+                  />
                 ) : null;
               }
 
@@ -247,9 +251,9 @@ export default function HomePage() {
               }
 
               const titles: Record<string, string> = {
-                trending: "Trending",
-                latest: "Latest",
-                featured: "Featured",
+                trending: "Trending now",
+                latest: "Latest movies",
+                featured: "Featured movies",
               };
               const source =
                 section === "trending"

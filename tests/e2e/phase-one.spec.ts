@@ -30,9 +30,10 @@ async function login(page: Page, admin = false) {
       .getByRole("navigation", { name: "Studio navigation" })
       .getByRole("link", { name: "Movies", exact: true })
       .click();
-    await page.getByRole("button", { name: "+ Create movie", exact: true }).click();
     await expect(
-      page.getByRole("heading", { name: "Create movie" }),
+      page
+        .locator(".workspace-heading")
+        .getByRole("heading", { name: "Movie collection", exact: true }),
     ).toBeVisible();
   } else await page.waitForURL(web + "/");
   return data.token as string;
@@ -217,7 +218,15 @@ test("CMS protects unsaved edits, applies API filters, exposes audit history and
     path: "/tmp/hyperline-phase1-cms-desktop.png",
     fullPage: true,
   });
-  await page.getByRole("button", { name: "+ Create movie", exact: true }).click();
+  await page
+    .locator(".workspace-heading")
+    .getByRole("button", { name: "+ Create movie", exact: true })
+    .click();
+  await expect(
+    page
+      .locator(".workspace-heading")
+      .getByRole("heading", { name: "Create movie", exact: true }),
+  ).toBeVisible();
   await page.getByLabel("Title", { exact: true }).fill("Unsaved title");
   page.once("dialog", (d) => d.dismiss());
   await page.getByRole("button", { name: "Clear editor", exact: true }).click();
@@ -227,7 +236,9 @@ test("CMS protects unsaved edits, applies API filters, exposes audit history and
   page.once("dialog", (d) => d.accept());
   await page.getByRole("button", { name: "Clear editor", exact: true }).click();
   await expect(
-    page.getByRole("heading", { name: "Movie collection" }),
+    page
+      .locator(".workspace-heading")
+      .getByRole("heading", { name: "Movie collection", exact: true }),
   ).toBeVisible();
   await page.getByLabel("Search movies", { exact: true }).fill("Local test");
   await page.getByLabel("Publication", { exact: true }).selectOption("1");

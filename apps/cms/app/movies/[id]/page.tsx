@@ -24,7 +24,9 @@ export default function EditMoviePage() {
   useEffect(() => {
     if (!token || !Number.isFinite(id) || id <= 0) return;
     void loadMovie(id);
-  }, [token, id, loadMovie]);
+    // Route id only — avoid reloading when save() clears editing and remakes loadMovie.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [token, id]);
 
   if (!token) return null;
 

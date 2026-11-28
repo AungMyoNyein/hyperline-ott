@@ -68,7 +68,15 @@ for (const source of [
       .getByRole("navigation", { name: "Studio navigation" })
       .getByRole("link", { name: "Movies", exact: true })
       .click();
-    await page.getByRole("button", { name: "+ Create movie", exact: true }).click();
+    await expect(
+      page
+        .locator(".workspace-heading")
+        .getByRole("heading", { name: "Movie collection", exact: true }),
+    ).toBeVisible();
+    await page
+      .locator(".workspace-heading")
+      .getByRole("button", { name: "+ Create movie", exact: true })
+      .click();
     await page
       .getByLabel("Title", { exact: true })
       .fill(`Source contract ${source.kind} ${Date.now()}`);

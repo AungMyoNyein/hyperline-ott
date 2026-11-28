@@ -22,11 +22,9 @@ export default function Genres() {
   return (
     <main>
       <div className="page-head">
-        <p className="eyebrow">DISCOVER</p>
-        <h1>Genres</h1>
-        <p className="muted">
-          Browse titles by category when genres are set up.
-        </p>
+        <p className="eyebrow">FOLLOW YOUR MOOD</p>
+        <h1>A world of genres.</h1>
+        <p className="muted">Find a story that feels like you.</p>
       </div>
       {error ? (
         <ErrorState message={error} retry={() => setRevision((r) => r + 1)} />

@@ -411,7 +411,15 @@ test("CMS delete confirmation traps focus, cancels safely, and preserves unsaved
     .getByRole("navigation", { name: "Studio navigation" })
     .getByRole("link", { name: "Movies", exact: true })
     .click();
-  await page.getByRole("button", { name: "+ Create movie", exact: true }).click();
+  await expect(
+    page
+      .locator(".workspace-heading")
+      .getByRole("heading", { name: "Movie collection", exact: true }),
+  ).toBeVisible();
+  await page
+    .locator(".workspace-heading")
+    .getByRole("button", { name: "+ Create movie", exact: true })
+    .click();
   await page.getByLabel("Title", { exact: true }).fill("Unsaved fixture title");
   page.once("dialog", (d) => d.dismiss());
   await page
@@ -422,7 +430,19 @@ test("CMS delete confirmation traps focus, cancels safely, and preserves unsaved
     "Unsaved fixture title",
   );
   await expect(
-    page.getByRole("heading", { name: "Create movie" }),
+    page
+      .locator(".workspace-heading")
+      .getByRole("heading", { name: "Create movie", exact: true }),
+  ).toBeVisible();
+  page.once("dialog", (d) => d.accept());
+  await page
+    .getByRole("navigation", { name: "Studio navigation" })
+    .getByRole("link", { name: "Movies", exact: true })
+    .click();
+  await expect(
+    page
+      .locator(".workspace-heading")
+      .getByRole("heading", { name: "Movie collection", exact: true }),
   ).toBeVisible();
   await page
     .locator(".library article")
