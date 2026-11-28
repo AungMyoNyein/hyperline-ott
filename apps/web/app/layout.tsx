@@ -15,9 +15,9 @@ const myanmar = localFont({
   ],
   variable: "--font-myanmar",
   display: "swap",
-  preload: false,
+  preload: true,
   adjustFontFallback: false,
-  fallback: ["Arial", "Helvetica", "Myanmar Text", "Padauk", "sans-serif"],
+  fallback: ["Myanmar Text", "Padauk", "Arial", "Helvetica", "sans-serif"],
 });
 
 import SessionProvider from "./session";

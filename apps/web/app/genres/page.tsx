@@ -3,6 +3,8 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { api, errorText, Genre } from "../../lib/api";
 import { EmptyState, ErrorState, Skeleton } from "../components/ui";
+import { contentLang } from "../components/content-language";
+
 export default function Genres() {
   const [genres, setGenres] = useState<Genre[] | null>(null);
   const [error, setError] = useState("");
@@ -20,9 +22,11 @@ export default function Genres() {
   return (
     <main>
       <div className="page-head">
-        <p className="eyebrow">FOLLOW YOUR MOOD</p>
-        <h1>A world of genres.</h1>
-        <p className="muted">Find a story that feels like you.</p>
+        <p className="eyebrow">DISCOVER</p>
+        <h1>Genres</h1>
+        <p className="muted">
+          Browse titles by category when genres are set up.
+        </p>
       </div>
       {error ? (
         <ErrorState message={error} retry={() => setRevision((r) => r + 1)} />
@@ -37,15 +41,30 @@ export default function Genres() {
               key={g.id}
               href={`/movies?genre=${encodeURIComponent(g.slug)}`}
             >
-              <span className="eyebrow">EXPLORE</span>
-              <h2>{g.name}</h2>
+              <h2 lang={contentLang(g.name)}>{g.name}</h2>
+              {g.name_my ? (
+                <p className="muted" lang="my">
+                  {g.name_my}
+                </p>
+              ) : null}
               <span aria-hidden="true">↗</span>
             </Link>
           ))}
         </div>
       ) : (
-        <EmptyState title="New worlds are on their way.">
-          Genres will appear here when available.
+        <EmptyState title="Genres are not configured yet.">
+          <p>
+            When editors add bilingual genres in Content Studio, they will
+            appear here for discovery. Until then, browse the full catalog.
+          </p>
+          <div className="home-empty-actions">
+            <Link className="button" href="/movies">
+              Browse movies
+            </Link>
+            <Link className="button secondary" href="/series">
+              Browse series
+            </Link>
+          </div>
         </EmptyState>
       )}
     </main>

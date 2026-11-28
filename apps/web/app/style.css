@@ -11,9 +11,11 @@ body {
   background: var(--bg);
   color: var(--text);
   font:
-    15px/1.6 Arial,
-    var(--font-myanmar),
+    15px/1.6 var(--font-myanmar),
+    Arial,
     Helvetica,
+    "Myanmar Text",
+    Padauk,
     sans-serif;
   -webkit-font-smoothing: antialiased;
 }
@@ -486,19 +488,30 @@ footer.site {
   width: 50px;
   height: 2px;
 }
-.home-intro {
-  border-bottom: 1px solid var(--line);
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 8px 0;
-  margin-bottom: 12px;
-  font-size: 0.65rem;
-  letter-spacing: 0.13em;
+.home-empty-cue {
+  margin: 8px 0 28px;
 }
-.home-intro .muted {
-  letter-spacing: 0;
-  font-size: 0.8rem;
+.home-empty-cue .empty-state {
+  padding: 28px 18px;
+}
+.home-empty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+.resume-at {
+  display: inline-block;
+  margin-top: 4px;
+  color: #f0f0f5;
+  font-weight: 600;
+}
+.hero-soft .hero-art:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #0b0b10f2 18%, #0b0b1088 55%, transparent);
+  pointer-events: none;
 }
 /* Artwork, reusable cards and touch rails */
 .artwork {
@@ -525,25 +538,12 @@ footer.site {
   top: 14% !important;
 }
 .artwork-preview-caption {
+  /* Subscriber UI: keep landscape detection for layout; caption is sr-only in markup */
   position: absolute;
-  inset: auto 10px 12px;
-  display: grid;
-  gap: 6px;
-  color: #eeeef4;
-  text-align: center;
-}
-.artwork-preview-caption span {
-  color: #bcbcc9;
-  font-size: 0.625rem;
-}
-.artwork-preview-caption strong {
-  font-size: 0.75rem;
-  line-height: 1.8;
-  overflow-wrap: anywhere;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
+  width: 1px;
+  height: 1px;
   overflow: hidden;
+  clip: rect(0 0 0 0);
 }
 .artwork-landscape {
   aspect-ratio: 16/9;

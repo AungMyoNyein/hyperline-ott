@@ -173,7 +173,7 @@ for (const [width, height] of [
     ).toBeVisible();
     await expect(
       page.locator(".artwork-preview-caption").first(),
-    ).toContainText("Landscape preview");
+    ).toContainText(/Landscape preview/);
     for (const image of await page.locator(".movie-card img").all()) {
       expect(await image.evaluate((el) => getComputedStyle(el).objectFit)).toBe(
         "contain",

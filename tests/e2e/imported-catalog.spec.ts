@@ -38,7 +38,7 @@ test("imported Myanmar draft is CMS-only; isolated publication exposes Unicode, 
   await page.getByRole("button", { name: "Sign in", exact: true }).click();
   await page
     .getByRole("navigation", { name: "Studio navigation" })
-    .getByRole("button", { name: "Movies", exact: true })
+    .getByRole("link", { name: "Movies", exact: true })
     .click();
   const row = page.locator(".library-row").filter({ hasText: title });
   await page.getByLabel("Search movies", { exact: true }).fill(title);

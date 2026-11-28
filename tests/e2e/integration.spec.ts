@@ -23,8 +23,9 @@ test("CMS authenticates, validates, creates, edits, publishes, deletes and revok
   await expect(page.getByLabel("Dashboard")).toContainText("total movies");
   await page
     .getByRole("navigation", { name: "Studio navigation" })
-    .getByRole("button", { name: "Movies", exact: true })
+    .getByRole("link", { name: "Movies", exact: true })
     .click();
+  await page.getByRole("button", { name: "+ Create movie", exact: true }).click();
   await expect(
     page.getByRole("heading", { name: "Create movie" }),
   ).toBeVisible();

@@ -85,7 +85,7 @@ test("CMS flags missing and off-ratio portraits without changing artwork URLs", 
   await page.getByRole("button", { name: "Sign in", exact: true }).click();
   await page
     .getByRole("navigation", { name: "Studio navigation" })
-    .getByRole("button", { name: "Artwork", exact: true })
+    .getByRole("link", { name: "Artwork", exact: true })
     .click();
   const artwork = page.getByRole("region", { name: "Artwork", exact: true });
   await expect(

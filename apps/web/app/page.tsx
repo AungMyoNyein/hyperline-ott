@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   api,
   ContinueWatchingItem,
@@ -12,8 +12,9 @@ import {
 import { ContinueWatchingRow, MovieRow, SeriesRow } from "./cards";
 import { useSession } from "./session";
 import Artwork from "./components/artwork";
-import { ErrorState, Skeleton } from "./components/ui";
+import { EmptyState, ErrorState, Skeleton } from "./components/ui";
 import { contentLang } from "./components/content-language";
+
 type Home = {
   hero: Movie | null;
   section_order?: string[];
@@ -24,12 +25,28 @@ type Home = {
   series?: Series[];
   continue_watching: ContinueWatchingItem[];
 };
+
+const DEFAULT_ORDER = [
+  "continue",
+  "trending",
+  "latest",
+  "genres",
+  "series",
+  "vertical",
+  "featured",
+];
+
+function withoutSeen(movies: Movie[], seen: Set<number>) {
+  return movies.filter((movie) => !seen.has(movie.id));
+}
+
 export default function HomePage() {
   const { token } = useSession();
   const [data, setData] = useState<Home | null>(null);
   const [vertical, setVertical] = useState<Series[]>([]);
   const [error, setError] = useState("");
   const [revision, setRevision] = useState(0);
+
   useEffect(() => {
     const c = new AbortController();
     setError("");
@@ -49,7 +66,21 @@ export default function HomePage() {
       });
     return () => c.abort();
   }, [token, revision]);
-  const hero = data?.hero?.published !== false ? data?.hero : null;
+
+  const configuredHero = data?.hero?.published !== false ? data?.hero : null;
+  // Soft-promote a real published rail title when Spotlight is unset — never invent metadata.
+  const spotlight = useMemo(() => {
+    if (!data) return null;
+    if (configuredHero) return configuredHero;
+    return (
+      data.featured.find((m) => m.published !== false) ||
+      data.trending.find((m) => m.published !== false) ||
+      data.latest.find((m) => m.published !== false) ||
+      null
+    );
+  }, [configuredHero, data]);
+  const softPromoted = !!spotlight && !configuredHero;
+
   return (
     <main className="home-page">
       {error ? (
@@ -58,12 +89,14 @@ export default function HomePage() {
         <Skeleton hero label="Loading your next story…" />
       ) : (
         <>
-          <section className={`hero${hero ? "" : " hero-brand"}`}>
-            {hero ? (
+          <section
+            className={`hero${spotlight ? "" : " hero-brand"}${softPromoted ? " hero-soft" : ""}`}
+          >
+            {spotlight ? (
               <div className="hero-art">
                 <Artwork
-                  src={hero.backdrop_url}
-                  title={hero.title}
+                  src={spotlight.backdrop_url || spotlight.poster_url}
+                  title={spotlight.title}
                   shape="landscape"
                   priority
                 />
@@ -76,133 +109,107 @@ export default function HomePage() {
             <div className="hero-inner">
               <p className="eyebrow">
                 <span className="red-dash" />{" "}
-                {hero
-                  ? "THE HYPERLINE SPOTLIGHT"
-                  : "WELCOME TO YOUR NEXT CHAPTER"}
+                {configuredHero
+                  ? "SPOTLIGHT"
+                  : softPromoted
+                    ? "TRENDING NOW"
+                    : "HYPERLINE"}
               </p>
-              <h1 lang={contentLang(hero?.title)}>
-                {hero?.title || "Stories that stay with you."}
+              <h1 lang={contentLang(spotlight?.title)}>
+                {spotlight?.title || "Stories that stay with you."}
               </h1>
-              {hero && (
+              {spotlight && (
                 <p className="hero-meta">
                   {[
-                    hero.release_year,
-                    hero.duration_minutes
-                      ? `${hero.duration_minutes} min`
+                    spotlight.release_year,
+                    spotlight.duration_minutes
+                      ? `${spotlight.duration_minutes} min`
                       : null,
-                    ...hero.genres.map((g) => g.name),
+                    ...(spotlight.genres || []).map((g) => g.name),
                   ]
                     .filter(Boolean)
                     .join(" · ")}
                 </p>
               )}
-              <p className="hero-synopsis" lang={contentLang(hero?.synopsis)}>
-                {hero?.synopsis ||
-                  "Big-screen stories. Small-screen escapes. A world of cinema and series, brought together by HyperLine."}
-              </p>
+              {(spotlight?.synopsis || !spotlight) && (
+                <p
+                  className="hero-synopsis"
+                  lang={contentLang(spotlight?.synopsis)}
+                >
+                  {spotlight?.synopsis ||
+                    "Movies and series curated for HyperLine."}
+                </p>
+              )}
               <div className="hero-actions">
-                {hero?.playable && (
-                  <Link className="button" href={`/watch?id=${hero.id}`}>
+                {spotlight?.playable ? (
+                  <Link className="button" href={`/watch?id=${spotlight.id}`}>
                     <span aria-hidden="true">▶</span> Watch now
                   </Link>
-                )}
+                ) : null}
                 <Link
-                  className={`button ${hero?.playable ? "secondary glass" : ""}`}
+                  className={`button${spotlight?.playable ? " secondary glass" : ""}`}
                   href={
-                    hero
-                      ? `/movies/${encodeURIComponent(hero.slug)}`
+                    spotlight
+                      ? `/movies/${encodeURIComponent(spotlight.slug)}`
                       : "/movies"
                   }
                 >
-                  {hero ? "Details" : "Explore movies"}{" "}
-                  <span aria-hidden="true">↗</span>
+                  {spotlight ? "Details" : "Browse movies"}
                 </Link>
-                {!hero && (
-                  <Link className="button secondary glass" href="/series">
-                    Discover series
-                  </Link>
-                )}
               </div>
             </div>
-            <div className="hero-bottom">
-              <span>
-                HYPERLINE <span className="muted">/ CURATED FOR YOU</span>
-              </span>
-              <span aria-hidden="true">
-                01 <i /> SPOTLIGHT
-              </span>
-            </div>
           </section>
-          <div className="home-intro">
-            <span>YOUR WORLD. YOUR STORIES.</span>
-            <span className="muted">Cinema, series & a little escape.</span>
-          </div>
-          {(
-            data.section_order || [
-              "continue",
-              "trending",
-              "latest",
-              "genres",
-              "series",
-              "vertical",
-              "featured",
-            ]
-          ).map((section) => {
-            // Hide any row fully covered by earlier movie rows, including
-            // featured subsets in a small catalog. Keep partially new rows.
-            const duplicate = (movies: Movie[], prior: Movie[][]) => {
-              const seen = new Set(
-                prior.flatMap((row) => row.map((m) => m.id)),
-              );
-              return movies.every((movie) => seen.has(movie.id));
-            };
-            const order = data.section_order || [
-              "continue",
-              "trending",
-              "latest",
-              "genres",
-              "series",
-              "vertical",
-              "featured",
-            ];
-            const movieRows: Record<
-              string,
-              { title: string; movies: Movie[] }
-            > = {
-              trending: { title: "Trending now", movies: data.trending },
-              latest: { title: "Latest movies", movies: data.latest },
-              featured: { title: "Featured movies", movies: data.featured },
-            };
-            const row = movieRows[section];
-            if (row) {
-              const prior = order
-                .slice(0, order.indexOf(section))
-                .filter((key) => movieRows[key])
-                .map((key) => movieRows[key].movies);
-              return !row.movies.length ||
-                duplicate(row.movies, prior) ? null : (
-                <MovieRow key={section} title={row.title} movies={row.movies} />
-              );
-            }
-            if (section === "continue")
-              return token && data.continue_watching.length ? (
-                <ContinueWatchingRow
-                  key={section}
-                  items={data.continue_watching}
-                />
-              ) : null;
-            if (section === "genres")
-              return (data.genres || []).some((g) => !!g.movies_count) ? (
-                <section
-                  key={section}
-                  className="genre-discovery"
-                  aria-label="Movies by genre"
-                >
-                  <h2>Movies by genre</h2>
-                  <div className="genre-links">
-                    {data.genres
-                      ?.filter((g) => !!g.movies_count)
-                      .map((g) => (
+
+          {(() => {
+            const order = data.section_order || DEFAULT_ORDER;
+            const seen = new Set<number>();
+            if (spotlight) seen.add(spotlight.id);
+
+            return order.map((section) => {
+              if (section === "continue") {
+                if (token && data.continue_watching.length) {
+                  return (
+                    <ContinueWatchingRow
+                      key={section}
+                      items={data.continue_watching}
+                    />
+                  );
+                }
+                if (token) {
+                  return (
+                    <section
+                      key={section}
+                      className="home-empty-cue"
+                      aria-label="Continue watching"
+                    >
+                      <EmptyState title="Nothing to resume yet.">
+                        Start a title and your progress will appear here.
+                        <div className="home-empty-actions">
+                          <Link className="button secondary" href="/movies">
+                            Browse movies
+                          </Link>
+                        </div>
+                      </EmptyState>
+                    </section>
+                  );
+                }
+                return null;
+              }
+
+              if (section === "genres") {
+                const genres = (data.genres || []).filter(
+                  (g) => !!g.movies_count,
+                );
+                if (!genres.length) return null;
+                return (
+                  <section
+                    key={section}
+                    className="genre-discovery"
+                    aria-label="Movies by genre"
+                  >
+                    <h2>Movies by genre</h2>
+                    <div className="genre-links">
+                      {genres.map((g) => (
                         <Link
                           key={g.id}
                           className="button secondary"
@@ -215,31 +222,56 @@ export default function HomePage() {
                           <span className="muted">({g.movies_count})</span>
                         </Link>
                       ))}
-                  </div>
-                </section>
-              ) : null;
-            if (section === "series") {
-              const series = (data.series || []).filter(
-                (s) => s.category !== "vertical",
+                    </div>
+                  </section>
+                );
+              }
+
+              if (section === "series") {
+                const series = (data.series || []).filter(
+                  (s) => s.category !== "vertical",
+                );
+                return series.length ? (
+                  <SeriesRow key={section} title="Series" series={series} />
+                ) : null;
+              }
+
+              if (section === "vertical") {
+                return vertical.length ? (
+                  <SeriesRow
+                    key={section}
+                    title="Vertical dramas"
+                    series={vertical}
+                  />
+                ) : null;
+              }
+
+              const titles: Record<string, string> = {
+                trending: "Trending",
+                latest: "Latest",
+                featured: "Featured",
+              };
+              const source =
+                section === "trending"
+                  ? data.trending
+                  : section === "latest"
+                    ? data.latest
+                    : section === "featured"
+                      ? data.featured
+                      : null;
+              if (!source || !titles[section]) return null;
+              const movies = withoutSeen(source, seen);
+              movies.forEach((m) => seen.add(m.id));
+              if (!movies.length) return null;
+              return (
+                <MovieRow
+                  key={section}
+                  title={titles[section]}
+                  movies={movies}
+                />
               );
-              return series.length ? (
-                <SeriesRow
-                  key={section}
-                  title="Discover series"
-                  series={series}
-                />
-              ) : null;
-            }
-            if (section === "vertical")
-              return vertical.length ? (
-                <SeriesRow
-                  key={section}
-                  title="Vertical dramas"
-                  series={vertical}
-                />
-              ) : null;
-            return null;
-          })}
+            });
+          })()}
         </>
       )}
     </main>

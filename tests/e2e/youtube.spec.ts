@@ -66,8 +66,9 @@ for (const source of [
     await signIn(page, true);
     await page
       .getByRole("navigation", { name: "Studio navigation" })
-      .getByRole("button", { name: "Movies", exact: true })
+      .getByRole("link", { name: "Movies", exact: true })
       .click();
+    await page.getByRole("button", { name: "+ Create movie", exact: true }).click();
     await page
       .getByLabel("Title", { exact: true })
       .fill(`Source contract ${source.kind} ${Date.now()}`);

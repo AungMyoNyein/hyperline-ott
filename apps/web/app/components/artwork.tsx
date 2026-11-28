@@ -59,9 +59,8 @@ export default function Artwork({
         </div>
       )}
       {landscapePreview && failed !== src && (
-        <div className="artwork-preview-caption" aria-hidden="true">
-          <span>Landscape preview</span>
-          <strong>{title}</strong>
+        <div className="artwork-preview-caption sr-only">
+          Landscape preview for {title}
         </div>
       )}
     </div>

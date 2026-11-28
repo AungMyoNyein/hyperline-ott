@@ -4,7 +4,7 @@ import { ContinueWatchingItem, isEpisodeRow, Movie, Series } from "../lib/api";
 import Artwork from "./components/artwork";
 import Rail from "./components/rail";
 import { Progress } from "./components/ui";
-import YouTubeAttributionView from "./components/youtube-attribution";
+
 function MovieCard({
   movie: m,
   catalogHref,
@@ -28,38 +28,33 @@ function MovieCard({
       >
         <div className="card-image">
           <Artwork src={preview} title={m.title} shape="poster" />
-          <span className="card-type">Movie</span>
-          <span className="card-reveal" aria-hidden="true">
-            Explore title ↗
-          </span>
         </div>
         <div className="card-body">
           <h3 lang={contentLang(m.title)}>{m.title}</h3>
-          <YouTubeAttributionView attribution={m.youtube} compact />
-          <p className="muted">
-            {[
-              m.release_year,
-              m.duration_minutes ? `${m.duration_minutes} min` : null,
-              m.genres?.[0]?.name,
-            ]
-              .filter(Boolean)
-              .join(" · ") || "Movie"}
-          </p>
+          {(m.release_year || m.duration_minutes || m.genres?.[0]?.name) && (
+            <p className="muted">
+              {[
+                m.release_year,
+                m.duration_minutes ? `${m.duration_minutes} min` : null,
+                m.genres?.[0]?.name,
+              ]
+                .filter(Boolean)
+                .join(" · ")}
+            </p>
+          )}
         </div>
       </Link>
-      <div className="card-actions">
-        {m.playable && (
+      {m.playable && (
+        <div className="card-actions">
           <Link href={`/watch?id=${m.id}`}>
             Watch <span aria-hidden="true">▷</span>
           </Link>
-        )}
-        <Link href={detailsHref}>
-          Details <span aria-hidden="true">↗</span>
-        </Link>
-      </div>
+        </div>
+      )}
     </article>
   );
 }
+
 function SeriesCard({ series: s }: { series: Series }) {
   return (
     <article
@@ -76,12 +71,6 @@ function SeriesCard({ series: s }: { series: Series }) {
             title={s.title}
             shape="poster"
           />
-          <span className="card-type">
-            {s.category === "vertical" ? "Vertical drama" : "Series"}
-          </span>
-          <span className="card-reveal" aria-hidden="true">
-            Discover the series ↗
-          </span>
         </div>
         <div className="card-body">
           <h3 lang={contentLang(s.title)}>{s.title}</h3>
@@ -92,7 +81,7 @@ function SeriesCard({ series: s }: { series: Series }) {
               s.language,
             ]
               .filter(Boolean)
-              .join(" · ") || "Series"}
+              .join(" · ")}
           </p>
         </div>
       </Link>
@@ -104,6 +93,7 @@ function SeriesCard({ series: s }: { series: Series }) {
     </article>
   );
 }
+
 export function Cards({
   movies,
   catalogHref,
@@ -121,6 +111,7 @@ export function Cards({
     </div>
   );
 }
+
 export function SeriesCards({ series }: { series: Series[] }) {
   return (
     <div className="grid">
@@ -130,6 +121,7 @@ export function SeriesCards({ series }: { series: Series[] }) {
     </div>
   );
 }
+
 export function MovieRow({
   title,
   movies,
@@ -148,6 +140,7 @@ export function MovieRow({
     </Rail>
   );
 }
+
 export function SeriesRow({
   title,
   series,
@@ -165,6 +158,7 @@ export function SeriesRow({
     </Rail>
   );
 }
+
 export function ContinueWatchingRow({
   items,
 }: {
@@ -208,10 +202,10 @@ export function ContinueWatchingRow({
               <span className="resume-icon" aria-hidden="true">
                 ▷
               </span>
-              <h3>{title}</h3>
+              <h3 lang={contentLang(title)}>{title}</h3>
               <p className="muted">{subtitle}</p>
               {row.position_seconds != null && (
-                <small className="muted">
+                <small className="resume-at">
                   Resume at {Math.floor(row.position_seconds / 60)}:
                   {String(Math.floor(row.position_seconds % 60)).padStart(
                     2,

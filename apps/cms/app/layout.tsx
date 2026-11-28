@@ -1,5 +1,8 @@
 import "./style.css";
 import localFont from "next/font/local";
+import StudioProvider from "./studio-provider";
+import StudioShell from "./studio-shell";
+
 const myanmar = localFont({
   src: [
     {
@@ -15,15 +18,21 @@ const myanmar = localFont({
   ],
   variable: "--font-myanmar",
   display: "swap",
-  preload: false,
+  preload: true,
   adjustFontFallback: false,
-  fallback: ["Arial", "Helvetica", "Myanmar Text", "Padauk", "sans-serif"],
+  fallback: ["Myanmar Text", "Padauk", "Arial", "Helvetica", "sans-serif"],
 });
-export const metadata = { title: "HyperLine OTT" };
+
+export const metadata = { title: "HyperLine Content Studio" };
+
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body className={myanmar.variable}>{children}</body>
+      <body className={myanmar.variable}>
+        <StudioProvider>
+          <StudioShell>{children}</StudioShell>
+        </StudioProvider>
+      </body>
     </html>
   );
 }
