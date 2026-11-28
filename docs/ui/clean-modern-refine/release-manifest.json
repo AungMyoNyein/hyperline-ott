@@ -1,92 +1,48 @@
 {
-  "source_commit": "9a90df4f5a89f505887219aecebfdb2b949fc351",
-  "baseline_commit": "deb3069fbca6bdbdc7f3abd1ec7e974724b635d5",
-  "source_archive_sha256": "fbe42abcb7e03499c2d2ccb51aa63418d7d9c5f04d5700c4c39a41fdd64cc3c5",
+  "pr": 6,
+  "source_commit": "f0b5e5de5c35a2b1e94370920b2d841720f0ddfd",
+  "release": "clean-ui-refine-sealed-20261128T220526Z-f0b5e5de5c35",
+  "built_utc": "2026-11-28T22:07:45.531258+00:00",
+  "deployed": false,
+  "activation_authorized": false,
+  "decision": "GO",
   "images": {
     "web": {
-      "image_id": "sha256:f2f4c71fe569f5f262df832f49c1971301849f2afa4d2591f92d1ebb521372ed",
-      "tag": "hyperline-web:clean-ui-refine-20261128T194700Z-9a90df4f5a89",
-      "tree": "ac1431186b9ee43b2cdcdfad43b64b7122140d29",
-      "source_commit": "9a90df4f5a89f505887219aecebfdb2b949fc351",
+      "image_id": "sha256:c4ce79ff11604fd4a09e5f37b98fe98960c73515e88db03a78482ab772cc9fee",
+      "tag": "hyperline-web:clean-ui-refine-sealed-20261128T220526Z-f0b5e5de5c35",
+      "tree": "ba2c12a14b62c791e7d932755754e349f10e9a22",
+      "source_commit": "f0b5e5de5c35a2b1e94370920b2d841720f0ddfd",
       "dependency_base_image": "sha256:78d8b736e6b43db61bda002922bba32191c4a9b4b56d8c82d2b456501c2fcb1c"
     },
     "cms": {
-      "image_id": "sha256:d39fe6422980656446ccf4198f55f92daa00131d148cf19223136dde129536eb",
-      "tag": "hyperline-cms:clean-ui-refine-20261128T194700Z-9a90df4f5a89",
-      "tree": "c8bde1b660f02973f583f79952d455e0c374bd40",
-      "source_commit": "9a90df4f5a89f505887219aecebfdb2b949fc351",
+      "image_id": "sha256:42f2091ece74f12d81914e454701276d9eb58d28a1036ca5c1bf504f0c1a3892",
+      "tag": "hyperline-cms:clean-ui-refine-sealed-20261128T220526Z-f0b5e5de5c35",
+      "tree": "41738ccff2d9ac0cab578dd88ff8688bc2d43eb8",
+      "source_commit": "f0b5e5de5c35a2b1e94370920b2d841720f0ddfd",
       "dependency_base_image": "sha256:1d5ccc789aede1407326aea20966364831d4bad90eed631a4dd1d29766cb3a79"
     },
     "api": {
       "image_id": "sha256:db69c7011b71b78cab7ccfe02a7ea4a6a7721ac99567632dd8895b05995fbaa6",
-      "reused_unchanged": true,
-      "tree": "c99cb9a31031d10aad9b2fdcc5309f962a45b982"
+      "reused_unchanged": true
     },
     "worker": {
       "image_id": "sha256:db69c7011b71b78cab7ccfe02a7ea4a6a7721ac99567632dd8895b05995fbaa6",
-      "reused_unchanged": true,
-      "tree": "c99cb9a31031d10aad9b2fdcc5309f962a45b982"
+      "reused_unchanged": true
     },
     "scheduler": {
       "image_id": "sha256:db69c7011b71b78cab7ccfe02a7ea4a6a7721ac99567632dd8895b05995fbaa6",
-      "reused_unchanged": true,
-      "tree": "c99cb9a31031d10aad9b2fdcc5309f962a45b982"
+      "reused_unchanged": true
     }
   },
-  "runtime_before": {
-    "api": {
-      "container_id": "01d6fa6db48322451d5540c9ed104795bb091046cf8c1aa7212ff509a80d4342",
-      "image_id": "sha256:db69c7011b71b78cab7ccfe02a7ea4a6a7721ac99567632dd8895b05995fbaa6",
-      "started_at": "2026-11-26T16:06:25.648670247Z",
-      "frontend_ip": "172.20.0.2"
-    },
-    "web": {
-      "container_id": "065a51e2e34a75da9a9d25282ec614972751dbc73ff9b180885cd49e6240f3a2",
-      "image_id": "sha256:78d8b736e6b43db61bda002922bba32191c4a9b4b56d8c82d2b456501c2fcb1c",
-      "started_at": "2026-11-26T17:31:27.892234119Z",
-      "frontend_ip": "172.20.0.5"
-    },
-    "cms": {
-      "container_id": "bbcc870bb6289ec154192b26ff60cf9ba5f2f72465c519797eeccfbd08386c63",
-      "image_id": "sha256:1d5ccc789aede1407326aea20966364831d4bad90eed631a4dd1d29766cb3a79",
-      "started_at": "2026-11-26T17:31:27.897179201Z",
-      "frontend_ip": "172.20.0.4"
-    },
-    "worker": {
-      "container_id": "80ee0480b22e8f708e45f854a2a365fdbc87187ac0e03fb39ed33412d2189664",
-      "image_id": "sha256:db69c7011b71b78cab7ccfe02a7ea4a6a7721ac99567632dd8895b05995fbaa6",
-      "started_at": "2026-11-26T16:06:39.504929004Z",
-      "frontend_ip": null
-    },
-    "scheduler": {
-      "container_id": "e9a9ffa71767be4c24390ac372bec067e3033b8a1e3bff7afaebf96a04ed8566",
-      "image_id": "sha256:db69c7011b71b78cab7ccfe02a7ea4a6a7721ac99567632dd8895b05995fbaa6",
-      "started_at": "2026-11-26T16:06:39.503436161Z",
-      "frontend_ip": null
-    },
-    "postgres": {
-      "container_id": "32dbaf1da27dea95922541764322085636ad1cc49542b41185b3a4e539f08100",
-      "image_id": "sha256:57c72fd2a128e416c7fcc499958864df5301e940bca0a56f58fddf30ffc07777",
-      "started_at": "2026-11-09T15:32:12.334437514Z",
-      "frontend_ip": null
-    },
-    "redis": {
-      "container_id": "8b0ebbccaa4cfb3f326b8ce008ce0f15e3e8b534c1ba95aebf0ae3af03ce7e1f",
-      "image_id": "sha256:e7723ff73d963f5cc6d9c4643ea3d989527a402a319239054e9472a7fb9219a2",
-      "started_at": "2026-11-09T15:32:12.413908343Z",
-      "frontend_ip": null
-    },
-    "gateway": {
-      "container_id": "bebf6af430e51a6015e3ad69a50213f1fe9a4768bc4685fd17f883f01c198669",
-      "image_id": "sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10",
-      "started_at": "2026-11-09T15:32:12.341975586Z",
-      "frontend_ip": "172.20.0.3"
-    }
+  "rollback": {
+    "web": "sha256:78d8b736e6b43db61bda002922bba32191c4a9b4b56d8c82d2b456501c2fcb1c",
+    "cms": "sha256:1d5ccc789aede1407326aea20966364831d4bad90eed631a4dd1d29766cb3a79"
   },
-  "runtime_unchanged": true,
-  "migration_required": false,
-  "deployed": false,
-  "activation_authorized": false,
-  "release_directory": "/opt/hyperline-ott/genre-cms/deploy/releases/clean-ui-refine-20261128T194700Z-9a90df4f5a89",
-  "build_strategy": "Exact immutable deployed dependency bases; clean production rebuild of committed frontend source"
+  "e2e": {
+    "passed": 70,
+    "failed": 0,
+    "skipped": 8
+  },
+  "packet": "/opt/hyperline-ott/artifacts/pr6-sealed-20261128T220526Z",
+  "release_directory": "/opt/hyperline-ott/genre-cms/deploy/releases/clean-ui-refine-sealed-20261128T220526Z-f0b5e5de5c35"
 }
