@@ -68,10 +68,21 @@ for (const width of [360, 390, 768, 1366, 1920]) {
       .fill("TestPassword!2026");
     await page.getByRole("button", { name: "Sign in", exact: true }).click();
     await expect(page.getByLabel("Dashboard", { exact: true })).toBeVisible();
+    await capture("cms-dashboard");
+    async function navEarly(name: string) {
+      if (width <= 900) {
+        const menu = page.getByRole("button", { name: "Menu", exact: true });
+        if (await menu.isVisible()) await menu.click();
+      }
+      await page
+        .getByRole("navigation", { name: "Studio navigation" })
+        .getByRole("link", { name, exact: true })
+        .click();
+    }
+    await navEarly("Homepage");
     await expect(
       page.getByRole("button", { name: "Save homepage order", exact: true }),
     ).toBeEnabled();
-    await capture("cms-dashboard");
     if (width === 1366) {
       await page
         .getByRole("button", { name: "Move Trending Movies up", exact: true })
@@ -97,7 +108,7 @@ for (const width of [360, 390, 768, 1366, 1920]) {
       }
       await page
         .getByRole("navigation", { name: "Studio navigation" })
-        .getByRole("button", { name, exact: true })
+        .getByRole("link", { name, exact: true })
         .click();
     }
     await nav("Genres");
@@ -145,7 +156,18 @@ for (const width of [360, 390, 768, 1366, 1920]) {
     ).toContainText("Disabled");
     await nav("Movies");
     await expect(
-      page.getByRole("heading", { name: "Create movie", exact: true }),
+      page
+        .locator(".workspace-heading")
+        .getByRole("heading", { name: "Movie collection", exact: true }),
+    ).toBeVisible();
+    await page
+      .locator(".workspace-heading")
+      .getByRole("button", { name: "+ Create movie", exact: true })
+      .click();
+    await expect(
+      page
+        .locator(".workspace-heading")
+        .getByRole("heading", { name: "Create movie", exact: true }),
     ).toBeVisible();
     await capture("cms-movie-editor");
     for (const [path, name] of [

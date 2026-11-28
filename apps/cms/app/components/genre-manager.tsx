@@ -198,6 +198,20 @@ export default function GenreManager({
       </label>
       {loading ? (
         <p role="status">Loading genres…</p>
+      ) : !genres.length ? (
+        <div className="genre-empty" role="status">
+          <p className="eyebrow">SET UP DISCOVERY</p>
+          <h3>Create your first genre</h3>
+          <p className="muted">
+            Genres help viewers browse your catalog. Use the form above to add
+            an English name and an optional Myanmar name. Nothing is seeded
+            automatically — you choose every label, slug and sort order.
+          </p>
+          <p className="muted">
+            Tip: you can disable a genre later to hide it from discovery without
+            removing existing movie or series assignments.
+          </p>
+        </div>
       ) : (
         <div className="table-wrap">
           <table>
@@ -268,9 +282,6 @@ export default function GenreManager({
                 ))}
             </tbody>
           </table>
-          {!genres.length && (
-            <p>No genres yet. Create your first genre above.</p>
-          )}
         </div>
       )}
     </section>

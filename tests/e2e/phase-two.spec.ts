@@ -25,7 +25,7 @@ test("admin creates a series with a season and episode in the CMS, publishes it,
   await signIn(page, cms, "admin@hyperline.test");
   await page
     .getByRole("navigation", { name: "Studio navigation" })
-    .getByRole("button", { name: "Series & episodes", exact: true })
+    .getByRole("link", { name: "Series & episodes", exact: true })
     .click();
   await expect(
     page.getByRole("heading", { name: "Series library", exact: true }),

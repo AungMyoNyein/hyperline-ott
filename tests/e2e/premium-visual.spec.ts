@@ -280,7 +280,7 @@ for (const [device, width, height] of [
       await page.getByRole("button", { name: "Menu", exact: true }).click();
     await page
       .getByRole("navigation", { name: "Studio navigation" })
-      .getByRole("button", { name: "Movies", exact: true })
+      .getByRole("link", { name: "Movies", exact: true })
       .click();
     await expect(
       page.getByRole("heading", { name: "Movie library" }),
@@ -315,7 +315,7 @@ for (const width of [360, 390, 768, 1366, 1920])
       await page.getByRole("button", { name: "Menu", exact: true }).click();
     await page
       .getByRole("navigation", { name: "Studio navigation" })
-      .getByRole("button", { name: "Movies", exact: true })
+      .getByRole("link", { name: "Movies", exact: true })
       .click();
     expect(
       await page.evaluate(
@@ -409,20 +409,41 @@ test("CMS delete confirmation traps focus, cancels safely, and preserves unsaved
   await login(page, true);
   await page
     .getByRole("navigation", { name: "Studio navigation" })
-    .getByRole("button", { name: "Movies", exact: true })
+    .getByRole("link", { name: "Movies", exact: true })
+    .click();
+  await expect(
+    page
+      .locator(".workspace-heading")
+      .getByRole("heading", { name: "Movie collection", exact: true }),
+  ).toBeVisible();
+  await page
+    .locator(".workspace-heading")
+    .getByRole("button", { name: "+ Create movie", exact: true })
     .click();
   await page.getByLabel("Title", { exact: true }).fill("Unsaved fixture title");
+  page.once("dialog", (d) => d.dismiss());
   await page
     .getByRole("navigation", { name: "Studio navigation" })
-    .getByRole("button", { name: "Dashboard", exact: true })
-    .click();
-  await page
-    .getByRole("navigation", { name: "Studio navigation" })
-    .getByRole("button", { name: "Movies", exact: true })
+    .getByRole("link", { name: "Dashboard", exact: true })
     .click();
   await expect(page.getByLabel("Title", { exact: true })).toHaveValue(
     "Unsaved fixture title",
   );
+  await expect(
+    page
+      .locator(".workspace-heading")
+      .getByRole("heading", { name: "Create movie", exact: true }),
+  ).toBeVisible();
+  page.once("dialog", (d) => d.accept());
+  await page
+    .getByRole("navigation", { name: "Studio navigation" })
+    .getByRole("link", { name: "Movies", exact: true })
+    .click();
+  await expect(
+    page
+      .locator(".workspace-heading")
+      .getByRole("heading", { name: "Movie collection", exact: true }),
+  ).toBeVisible();
   await page
     .locator(".library article")
     .getByRole("button", { name: "Delete", exact: true })

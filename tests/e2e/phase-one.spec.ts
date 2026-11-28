@@ -28,10 +28,12 @@ async function login(page: Page, admin = false) {
   if (admin) {
     await page
       .getByRole("navigation", { name: "Studio navigation" })
-      .getByRole("button", { name: "Movies", exact: true })
+      .getByRole("link", { name: "Movies", exact: true })
       .click();
     await expect(
-      page.getByRole("heading", { name: "Create movie" }),
+      page
+        .locator(".workspace-heading")
+        .getByRole("heading", { name: "Movie collection", exact: true }),
     ).toBeVisible();
   } else await page.waitForURL(web + "/");
   return data.token as string;
@@ -216,6 +218,15 @@ test("CMS protects unsaved edits, applies API filters, exposes audit history and
     path: "/tmp/hyperline-phase1-cms-desktop.png",
     fullPage: true,
   });
+  await page
+    .locator(".workspace-heading")
+    .getByRole("button", { name: "+ Create movie", exact: true })
+    .click();
+  await expect(
+    page
+      .locator(".workspace-heading")
+      .getByRole("heading", { name: "Create movie", exact: true }),
+  ).toBeVisible();
   await page.getByLabel("Title", { exact: true }).fill("Unsaved title");
   page.once("dialog", (d) => d.dismiss());
   await page.getByRole("button", { name: "Clear editor", exact: true }).click();
@@ -224,7 +235,11 @@ test("CMS protects unsaved edits, applies API filters, exposes audit history and
   );
   page.once("dialog", (d) => d.accept());
   await page.getByRole("button", { name: "Clear editor", exact: true }).click();
-  await expect(page.getByLabel("Title", { exact: true })).toHaveValue("");
+  await expect(
+    page
+      .locator(".workspace-heading")
+      .getByRole("heading", { name: "Movie collection", exact: true }),
+  ).toBeVisible();
   await page.getByLabel("Search movies", { exact: true }).fill("Local test");
   await page.getByLabel("Publication", { exact: true }).selectOption("1");
   await page.getByLabel("Genre", { exact: true }).selectOption("test-patterns");
@@ -240,7 +255,7 @@ test("CMS protects unsaved edits, applies API filters, exposes audit history and
   ).toHaveCount(0);
   await page
     .getByRole("navigation", { name: "Studio navigation" })
-    .getByRole("button", { name: "Audit & activity", exact: true })
+    .getByRole("link", { name: "Audit & activity", exact: true })
     .click();
   await page.getByRole("button", { name: "View audit log" }).click();
   await page.getByLabel("Action", { exact: true }).fill("admin.login");
@@ -261,7 +276,7 @@ test("CMS protects unsaved edits, applies API filters, exposes audit history and
   await page.getByRole("button", { name: "Menu", exact: true }).click();
   await page
     .getByRole("navigation", { name: "Studio navigation" })
-    .getByRole("button", { name: "Movies", exact: true })
+    .getByRole("link", { name: "Movies", exact: true })
     .click();
   await page.getByRole("button", { name: "Apply filters" }).focus();
   await page.keyboard.press("Enter");

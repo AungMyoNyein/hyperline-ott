@@ -23,10 +23,21 @@ test("CMS authenticates, validates, creates, edits, publishes, deletes and revok
   await expect(page.getByLabel("Dashboard")).toContainText("total movies");
   await page
     .getByRole("navigation", { name: "Studio navigation" })
-    .getByRole("button", { name: "Movies", exact: true })
+    .getByRole("link", { name: "Movies", exact: true })
     .click();
   await expect(
-    page.getByRole("heading", { name: "Create movie" }),
+    page
+      .locator(".workspace-heading")
+      .getByRole("heading", { name: "Movie collection", exact: true }),
+  ).toBeVisible();
+  await page
+    .locator(".workspace-heading")
+    .getByRole("button", { name: "+ Create movie", exact: true })
+    .click();
+  await expect(
+    page
+      .locator(".workspace-heading")
+      .getByRole("heading", { name: "Create movie", exact: true }),
   ).toBeVisible();
   const title = `Browser movie ${Date.now()}`;
   await page.getByLabel("Title", { exact: true }).fill(title);

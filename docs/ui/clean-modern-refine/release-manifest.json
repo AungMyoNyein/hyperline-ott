@@ -1,0 +1,48 @@
+{
+  "pr": 6,
+  "source_commit": "f0b5e5de5c35a2b1e94370920b2d841720f0ddfd",
+  "release": "clean-ui-refine-sealed-20261128T220526Z-f0b5e5de5c35",
+  "built_utc": "2026-11-28T22:07:45.531258+00:00",
+  "deployed": false,
+  "activation_authorized": false,
+  "decision": "GO",
+  "images": {
+    "web": {
+      "image_id": "sha256:c4ce79ff11604fd4a09e5f37b98fe98960c73515e88db03a78482ab772cc9fee",
+      "tag": "hyperline-web:clean-ui-refine-sealed-20261128T220526Z-f0b5e5de5c35",
+      "tree": "ba2c12a14b62c791e7d932755754e349f10e9a22",
+      "source_commit": "f0b5e5de5c35a2b1e94370920b2d841720f0ddfd",
+      "dependency_base_image": "sha256:78d8b736e6b43db61bda002922bba32191c4a9b4b56d8c82d2b456501c2fcb1c"
+    },
+    "cms": {
+      "image_id": "sha256:42f2091ece74f12d81914e454701276d9eb58d28a1036ca5c1bf504f0c1a3892",
+      "tag": "hyperline-cms:clean-ui-refine-sealed-20261128T220526Z-f0b5e5de5c35",
+      "tree": "41738ccff2d9ac0cab578dd88ff8688bc2d43eb8",
+      "source_commit": "f0b5e5de5c35a2b1e94370920b2d841720f0ddfd",
+      "dependency_base_image": "sha256:1d5ccc789aede1407326aea20966364831d4bad90eed631a4dd1d29766cb3a79"
+    },
+    "api": {
+      "image_id": "sha256:db69c7011b71b78cab7ccfe02a7ea4a6a7721ac99567632dd8895b05995fbaa6",
+      "reused_unchanged": true
+    },
+    "worker": {
+      "image_id": "sha256:db69c7011b71b78cab7ccfe02a7ea4a6a7721ac99567632dd8895b05995fbaa6",
+      "reused_unchanged": true
+    },
+    "scheduler": {
+      "image_id": "sha256:db69c7011b71b78cab7ccfe02a7ea4a6a7721ac99567632dd8895b05995fbaa6",
+      "reused_unchanged": true
+    }
+  },
+  "rollback": {
+    "web": "sha256:78d8b736e6b43db61bda002922bba32191c4a9b4b56d8c82d2b456501c2fcb1c",
+    "cms": "sha256:1d5ccc789aede1407326aea20966364831d4bad90eed631a4dd1d29766cb3a79"
+  },
+  "e2e": {
+    "passed": 70,
+    "failed": 0,
+    "skipped": 8
+  },
+  "packet": "/opt/hyperline-ott/artifacts/pr6-sealed-20261128T220526Z",
+  "release_directory": "/opt/hyperline-ott/genre-cms/deploy/releases/clean-ui-refine-sealed-20261128T220526Z-f0b5e5de5c35"
+}
